@@ -14,6 +14,8 @@
 
 ### 新功能
 
+- feat: |OAuth2| 每个提供商新增仅限邀请开关(关闭自动注册后只有已存在的用户(如管理员创建的)可以登录, 已有账号邮箱匹配不区分大小写), 并可要求提供商返回已验证邮箱(`email_verified`)
+- feat: |管理后台| 创建用户时密码可留空, 受邀的 OAuth2 用户无法通过密码登录
 - feat: |邮箱| 通过 `ENABLE_CUSTOM_MAIL_PROCESSING` 启用自定义模型摘要和翻译（默认关闭），默认浏览器直连，可选通过服务端代理连接公网 HTTPS 模型地址。
 - feat: |邮箱| 摘要和翻译可选由后端读取原信（默认关闭）；两种模式共用可配置的模型输入上限，默认 24,000 字符。
 - feat: |邮箱| 邮件详情支持按需摘要和原地翻译，包括 HTML 邮件；生成摘要时仍可切回原文，切换桌面和移动阅读布局时恢复原文。使用 `ENABLE_MAIL_PROCESSING` 开启站点提供的 AI 服务（默认关闭），支持 Workers AI、OpenAI Chat Completions、OpenAI Responses 和 Claude Messages，共用现有 AI 地址白名单。翻译目标语言可在邮箱设置中选择（#1243、#1244）。

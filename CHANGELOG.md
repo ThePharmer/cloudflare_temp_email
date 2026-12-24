@@ -14,6 +14,8 @@
 
 ### Features
 
+- feat: |OAuth2| Add a per-provider invite-only switch (turn off auto-register so only existing users, such as admin-created ones, can sign in, matching existing accounts case-insensitively) and an option to require the provider's `email_verified` claim
+- feat: |Admin| Allow creating users without a password, so invited OAuth2 users cannot be reached through password login
 - feat: |Mailbox| Enable custom model summaries and translations with `ENABLE_CUSTOM_MAIL_PROCESSING` (off by default). Connect directly by default or opt into server-side proxying to public HTTPS model endpoints.
 - feat: |Mailbox| Optionally read stored mail for summaries and translations (off by default); both modes share a configurable model input limit that defaults to 24,000 characters.
 - feat: |Mailbox| Add on-demand summaries and in-place translation, including HTML emails. Readers can switch back to the original while a summary is loading, and switching between desktop and mobile readers restores the original. Enable the site's AI service with `ENABLE_MAIL_PROCESSING` (off by default). It supports Workers AI, OpenAI Chat Completions, OpenAI Responses, and Claude Messages and uses the existing AI address allowlist. The translation language can be selected in Mailbox Settings (#1243, #1244).
