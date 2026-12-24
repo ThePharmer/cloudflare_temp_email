@@ -60,6 +60,11 @@ test.describe('Admin OAuth2 invite-only settings', () => {
     expect(saved[0].enableAutoRegister).toBe(false);
     expect(saved[0].requireEmailVerified).toBe(true);
   });
+});
+
+// Separate from the block above: tests here run in parallel, so its settings
+// cleanup must not run after this test.
+test.describe('Admin user creation', () => {
   test('admin can create a user without a password', async ({ page, request }) => {
     const email = `nopass-ui-${Date.now()}@invite.example.com`;
     await page.addInitScript(() => {
