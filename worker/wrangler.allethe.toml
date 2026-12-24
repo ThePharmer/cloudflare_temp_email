@@ -42,5 +42,5 @@ REMOVE_EXCEED_SIZE_ATTACHMENT = true
 [[d1_databases]]
 binding = "DB"
 database_name = "allethe-mail"
-# Fill in after creating the database (Workers & Pages -> D1). Not a secret.
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+# An identifier, not a secret
+database_id = "556d951b-849d-4f48-a396-18a895bf704f"
