@@ -115,8 +115,20 @@ jobs:
       - name: Remove Worker secrets file
         if: always()
         run: rm -f "$RUNNER_TEMP/worker-secrets.json"
+      # A newly attached domain can keep answering from its old DNS target for a
+      # few minutes, so retry on any wrong answer and not only on curl errors.
       - name: Health check
+        env:
+          HEALTH_URL: https://mail.allethe.com/health_check
         run: |
-          body=$(curl -fsS --retry 5 --retry-delay 3 https://mail.allethe.com/health_check)
-          echo "$body"
-          [ "$body" = "OK" ]
+          for attempt in $(seq 1 30); do
+            body=$(curl -fsS --max-time 10 "$HEALTH_URL") || body=""
+            if [ "$body" = "OK" ]; then
+              echo "OK on attempt $attempt"
+              exit 0
+            fi
+            echo "Attempt $attempt: not OK yet"
+            sleep 10
+          done
+          echo "$HEALTH_URL did not return OK after 30 attempts" >&2
+          exit 1
